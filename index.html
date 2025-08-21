@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnimeShop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        header {
+            background: #222;
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff5722;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #ff5722;
+        }
+        
+        main {
+            padding: 2rem;
+            min-height: 80vh;
+        }
+        
+        section {
+            margin-bottom: 3rem;
+            display: none;
+        }
+        
+        section.active {
+            display: block;
+        }
+        
+        h2 {
+            margin-bottom: 1.5rem;
+            color: #ff5722;
+        }
+        
+        .hero {
+            background: #ff5722;
+            color: white;
+            padding: 3rem;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #222;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            margin-top: 1rem;
+            transition: 0.3s;
+        }
+        
+        .btn:hover {
+            background: #444;
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .product {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .product img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 1rem;
+        }
+        
+        .product-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-price {
+            color: #ff5722;
+            font-weight: bold;
+        }
+        
+        form {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: flex-end;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">AnimeShop</div>
+        <nav>
+            <ul>
+                <li><a href="#" onclick="showSection('home')">Início</a></li>
+                <li><a href="#" onclick="showSection('about')">Quem Somos</a></li>
+                <li><a href="#" onclick="showSection('products')">Produtos</a></li>
+                <li><a href="#" onclick="showSection('contact')">Contato</a></li>
+                <li><a href="#" onclick="showSection('register')">Cadastro</a></li>
+                <li><a href="#" onclick="showSection('orders')">Meus Pedidos</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <section id="home" class="active">
+            <div class="hero">
+                <h1>Bem-vindo ao AnimeShop!</h1>
+                <p>A maior loja de produtos de anime do Brasil</p>
+                <a href="#" class="btn" onclick="showSection('products')">Ver Produtos</a>
+            </div>
+            
+            <h2>Destaques</h2>
+            <div class="products">
+                <div class="product">
+                    <img src="2ebc0ba65383489fa30112d3657bcdcaxl.webp" alt="Action Figure de anime">
+                    <div class="product-info">
+                        <div class="product-title">Action Figure Naruto</div>
+                        <div class="product-price">R$ 149,90</div>
+                    </div>
+                </div>
+                <div class="product">
+                    <img src="OIP (1).jpeg" alt="Camiseta de anime">
+                    <div class="product-info">
+                        <div class="product-title">Camiseta anime</div>
+                        <div class="product-price">R$ 79,90</div>
+                    </div>
+                </div>
+                <div class="product">
+          <img src="kl.jpeg" alt="Caneca de anime">
+                    <div class="product-info">
+                        <div class="product-title">Caneca One Piece</div>
+                        <div class="product-price">R$ 39,90</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="about">
+            <h2>Quem Somos</h2>
+            <p>A AnimeShop é a maior loja especializada em produtos de anime do Brasil. Fundada em 2010, temos orgulho de oferecer os melhores produtos para os fãs de anime e cultura japonesa.</p>
+            <p>Nossa missão é proporcionar produtos de qualidade com preços acessíveis, além de um atendimento diferenciado para nossos clientes.</p>
+        </section>
+        
+        <section id="products">
+            <h2>Nossos Produtos</h2>
+            <div class="products">
+                <div class="product">
+                    <img src="2ebc0ba65383489fa30112d3657bcdcaxl.webp" alt="Action Figure de anime">
+                    <div class="product-info">
+                        <div class="product-title">Action Figure Naruto</div>
+                        <div class="product-price">R$ 149,90</div>
+                    </div>
+                </div>
+                <div class="product">
+                    <img src="OIP (1).jpeg" alt="Camiseta de anime">
+                    <div class="product-info">
+                        <div class="product-title">Camiseta Dragon Ball</div>
+                        <div class="product-price">R$ 79,90</div>
+                    </div>
+                </div>
+                <div class="product">
+                    <img src="kl.jpeg" alt="Caneca de anime">
+                    <div class="product-info">
+                        <div class="product-title">Caneca One Piece</div>
+                        <div class="product-price">R$ 39,90</div>
+                    </div>
+                </div>
+                <div class="product">
+                    <img src="nn.jpeg" alt="Pelúcia de anime">
+                    <div class="product-info">
+                        <div class="product-title">Pelúcia Pikachu</div>
+                        <div class="product-price">R$ 89,90</div>
+                    </div>
+                </div>
+                <div class="product">
+                    <img src="th.jpeg" alt="Poster de anime">
+                    <div class="product-info">
+                        <div class="product-title">Poster Attack on Titan</div>
+                        <div class="product-price">R$ 29,90</div>
+                    </div>
+                </div>
+                <div class="product">
+                    <img src="bnh.jpeg" alt="Mochila de anime">
+                    <div class="product-info">
+                        <div class="product-title">Mochila My Hero Academia</div>
+                        <div class="product-price">R$ 129,90</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="contact">
+            <h2>Entre em Contato</h2>
+            <form>
+                <div class="form-group">
+                    <label for="name">Nome</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Assunto</label>
+                    <input type="text" id="subject" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Mensagem</label>
+                    <textarea id="message" required></textarea>
+                </div>
+                <button type="submit" class="btn">Enviar Mensagem</button>
+            </form>
+        </section>
+        
+        <section id="register">
+            <h2>Crie sua Conta</h2>
+            <form>
+                <div class="form-group">
+                    <label for="reg-name">Nome Completo</label>
+                    <input type="text" id="reg-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email</label>
+                    <input type="email" id="reg-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Senha</label>
+                    <input type="password" id="reg-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-confirm-password">Confirmar Senha</label>
+                    <input type="password" id="reg-confirm-password" required>
+                </div>
+                <button type="submit" class="btn">Cadastrar</button>
+            </form>
+        </section>
+        
+        <section id="orders">
+            <h2>Meus Pedidos</h2>
+            <div class="order">
+                <h3>Pedido #12345</h3>
+                <p>Status: Em processamento</p>
+                <p>Data: 15/06/2023</p>
+                <p>Total: R$ 229,80</p>
+                <p>Itens: 2</p>
+            </div>
+            <div class="order">
+                <h3>Pedido #12344</h3>
+                <p>Status: Enviado</p>
+                <p>Data: 01/06/2023</p>
+                <p>Total: R$ 119,90</p>
+                <p>Itens: 1</p>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2023 AnimeShop - Todos os direitos reservados</p>
+    </footer>
+    
+    <script>
+        function showSection(sectionId) {
+            // Esconde todas as seções
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Mostra a seção selecionada
+            document.getElementById(sectionId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
